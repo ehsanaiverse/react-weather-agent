@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReAct Agent Console</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+  </div>
+  <div class="logo-text">React<span>Agent</span></div>
+  <div class="header-meta">
+    <div class="model-badge">Weather Agent v1.0</div>
+    <div class="status-pill">
+      <div class="status-dot idle" id="status-dot"></div>
+      <span id="status-text">IDLE</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tools Available</div>
+      <div class="tool-card" id="tool-search">
+        <div class="tool-icon search">🔍</div>
+        <div class="tool-info">
+          <div class="tool-name">DuckDuckGoSearch</div>
+          <div class="tool-desc">Web search for current information</div>
+        </div>
+      </div>
+      <div class="tool-card" id="tool-weather">
+        <div class="tool-icon weather">🌤</div>
+        <div class="tool-info">
+          <div class="tool-name">get_weather_by_city</div>
+          <div class="tool-desc">OpenWeatherMap API for live conditions</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section" style="border-bottom: none; margin-bottom:0;">
+      <div class="sidebar-label">Execution Trace</div>
+      <div class="step-list" id="step-list">
+        <div class="step-item" id="step-1">
+          <div class="step-num">01</div>
+          <div class="step-text">User query received</div>
+        </div>
+        <div class="step-item" id="step-2">
+          <div class="step-num">02</div>
+          <div class="step-text">Agent reasoning (Thought)</div>
+        </div>
+        <div class="step-item" id="step-3">
+          <div class="step-num">03</div>
+          <div class="step-text">Tool selection & Action</div>
+        </div>
+        <div class="step-item" id="step-4">
+          <div class="step-num">04</div>
+          <div class="step-text">Observation from tool</div>
+        </div>
+        <div class="step-item" id="step-5">
+          <div class="step-num">05</div>
+          <div class="step-text">Final answer generated</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="chat-area" id="chat-area">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">⬡</div>
+        <div class="empty-text">Agent Ready</div>
+        <div class="empty-sub">Ask about the weather, search for information, or try a combination of both.</div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="quick-prompts">
+        <button class="quick-btn" onclick="setInput('What is the weather in Karachi?')">🌤 Weather in Karachi</button>
+        <button class="quick-btn" onclick="setInput('What is the weather in Tokyo?')">🌤 Weather in Tokyo</button>
+        <button class="quick-btn" onclick="setInput('What is the weather in Islamabad?')">🌤 Weather in Islamabad</button>
+        <button class="quick-btn" onclick="setInput('What is the weather in New York and is it good for a picnic?')">🌤 Picnic weather NYC</button>
+      </div>
+      <div class="input-row">
+        <div class="input-wrap">
+          <span class="prompt-symbol">›</span>
+          <textarea id="user-input" placeholder="Ask the agent anything..." rows="1"></textarea>
+        </div>
+        <button class="send-btn" id="send-btn" onclick="sendMessage()">
+          <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
