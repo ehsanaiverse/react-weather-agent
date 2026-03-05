@@ -192,4 +192,7 @@ For issues or questions:
 
 ---
 
+## Author
+Created by [Ehsan Ullah] - [GitHub](https://github.com/ehsanaiverse)
+
 Built with ⬡ ReAct Agent Framework
